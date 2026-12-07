@@ -1,0 +1,21 @@
+{
+  "name": "tab-arcade",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Juegos que se juegan en la pestaña del navegador: Flappy en el favicon, Snake en el título.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc",
+    "test": "vitest run",
+    "sheet": "node --experimental-strip-types scripts/sheet.ts",
+    "favicon": "node --experimental-strip-types scripts/make-favicon.ts"
+  },
+  "devDependencies": {
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

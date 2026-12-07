@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Flappy e Invaders dentro del favicon; Snake, Tetris y Pong dentro del título. Se juega mirando la pestaña." />
+    <meta name="theme-color" content="#120c22" />
+    <title>Tab Arcade · jugá en la pestaña</title>
+  </head>
+  <body data-state="idle">
+    <div class="look-up" aria-hidden="true">↑ mirá la pestaña</div>
+
+    <main>
+      <section class="menu">
+        <h1>Tab Arcade</h1>
+        <p class="lead">Juegos que pasan arriba de todo: en la pestaña del navegador.</p>
+
+        <div class="games">
+          <button type="button" class="game" data-game="flappy">
+            <span class="game-name">Flappy</span>
+            <span class="game-where">en el favicon</span>
+            <span class="game-keys"><kbd>Espacio</kbd> volar</span>
+            <span class="game-best">récord <strong data-best="flappy">0</strong></span>
+          </button>
+          <button type="button" class="game" data-game="snake">
+            <span class="game-name">Snake</span>
+            <span class="game-where">en el título</span>
+            <span class="game-keys"><kbd>← ↑ ↓ →</kbd> moverte</span>
+            <span class="game-best">récord <strong data-best="snake">0</strong></span>
+          </button>
+          <button type="button" class="game" data-game="tetris">
+            <span class="game-name">Tetris</span>
+            <span class="game-where">de costado, en el título</span>
+            <span class="game-keys"><kbd>↑ ↓</kbd> mover · <kbd>→</kbd> rotar · <kbd>Espacio</kbd> tirar</span>
+            <span class="game-best">récord <strong data-best="tetris">0</strong></span>
+          </button>
+          <button type="button" class="game" data-game="pong">
+            <span class="game-name">Pong</span>
+            <span class="game-where">en el título</span>
+            <span class="game-keys"><kbd>↑ ↓</kbd> paleta</span>
+            <span class="game-best">récord <strong data-best="pong">0</strong></span>
+          </button>
+          <button type="button" class="game" data-game="invaders">
+            <span class="game-name">Invaders</span>
+            <span class="game-where">en el favicon</span>
+            <span class="game-keys"><kbd>← →</kbd> mover · <kbd>Espacio</kbd> disparar</span>
+            <span class="game-best">récord <strong data-best="invaders">0</strong></span>
+          </button>
+        </div>
+
+        <fieldset class="size">
+          <legend>Ancho del tablero en el título (Snake, Tetris y Pong)</legend>
+          <div class="size-options">
+            <label><input type="radio" name="snake-size" value="chico" /> chico</label>
+            <label><input type="radio" name="snake-size" value="normal" checked /> normal</label>
+            <label><input type="radio" name="snake-size" value="grande" /> grande</label>
+          </div>
+          <small>Si en la pestaña no ves el borde derecho <span class="edge">⢸</span>, elegí uno más chico o cerrá pestañas.</small>
+        </fieldset>
+
+        <p class="keys"><kbd>1</kbd>–<kbd>5</kbd> elegir juego · <kbd>P</kbd> pausa · <kbd>Esc</kbd> salir</p>
+        <p class="keys-touch">Tocá un juego para empezar. Adentro: tocar y deslizar.</p>
+      </section>
+
+      <section class="playing">
+        <p class="big">Mirá la pestaña <span class="arrow">↑</span></p>
+        <p class="status" id="status"></p>
+        <canvas id="mirror" width="16" height="16" hidden aria-label="Pantalla del juego ampliada"></canvas>
+        <button type="button" id="exit">Salir <kbd>Esc</kbd></button>
+      </section>
+
+      <p class="notice" id="notice" hidden></p>
+      <label class="mirror-toggle"><input type="checkbox" id="mirror-toggle" /> ver la pantalla acá también</label>
+    </main>
+
+    <footer id="info"></footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

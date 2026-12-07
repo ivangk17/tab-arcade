@@ -1,0 +1,310 @@
+:root {
+  --bg: #120c22;
+  --fg: #f5f1e6;
+  --muted: #9b93b8;
+  --line: #2c2347;
+  --sky: #3e9ee0;
+  --bird: #ffd83a;
+  --pipe: #5cc236;
+  --mono: ui-monospace, 'Cascadia Mono', 'SF Mono', Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.5 var(--mono);
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 72px 16px 48px;
+}
+
+main {
+  width: min(620px, 100%);
+  display: grid;
+  gap: 20px;
+  justify-items: center;
+  text-align: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 7vw, 3rem);
+  letter-spacing: -0.02em;
+  color: var(--bird);
+  text-shadow: 3px 3px 0 #b8541b;
+}
+
+.lead {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Flecha fija arriba a la izquierda: apunta a donde suele estar la pestaña. */
+.look-up {
+  position: fixed;
+  top: 10px;
+  left: 28px;
+  color: var(--bird);
+  font-weight: 700;
+  animation: bob 1.1s ease-in-out infinite;
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+.game {
+  display: grid;
+  gap: 2px;
+  padding: 16px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background: #1a1330;
+  color: var(--fg);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    transform 0.15s;
+}
+
+.game:not(:disabled):hover,
+.game:focus-visible {
+  border-color: var(--bird);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.game:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.game-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.game-where {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.game-keys {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.game-best {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.game-best strong {
+  color: var(--bird);
+}
+
+.size {
+  width: 100%;
+  margin: 0;
+  padding: 10px 14px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.size legend {
+  padding: 0 6px;
+}
+
+.size-options {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 6px;
+}
+
+.size label {
+  cursor: pointer;
+  color: var(--fg);
+}
+
+.size input {
+  accent-color: var(--bird);
+}
+
+.size small {
+  display: block;
+  font-size: 0.75rem;
+}
+
+.edge {
+  color: var(--fg);
+}
+
+kbd {
+  display: inline-block;
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-bottom-width: 3px;
+  border-radius: 5px;
+  font: 0.85em var(--mono);
+  color: var(--fg);
+}
+
+.keys {
+  margin: 0;
+  color: var(--muted);
+}
+
+.playing {
+  display: none;
+  gap: 12px;
+  justify-items: center;
+}
+
+.big {
+  margin: 0;
+  font-size: clamp(1.8rem, 6vw, 2.6rem);
+  font-weight: 700;
+}
+
+.arrow {
+  display: inline-block;
+  color: var(--bird);
+  animation: bob 1.1s ease-in-out infinite;
+}
+
+.status {
+  margin: 0;
+  color: var(--muted);
+  min-height: 1.5em;
+}
+
+#exit {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  cursor: pointer;
+}
+
+#exit:hover {
+  border-color: var(--muted);
+}
+
+body:not([data-state='idle']) .menu {
+  display: none;
+}
+
+body:not([data-state='idle']) .playing {
+  display: grid;
+}
+
+/* Jugando, el dedo es el control: sin scroll ni zoom que se coman los deslizamientos. */
+body:not([data-state='idle']) {
+  touch-action: none;
+  user-select: none;
+}
+
+body[data-state='paused'] .big {
+  opacity: 0.4;
+}
+
+#mirror {
+  width: min(320px, 80vw);
+  height: auto;
+  image-rendering: pixelated;
+  border: 4px solid var(--line);
+  border-radius: 6px;
+}
+
+/* El tablero del Snake es una tira ancha. */
+#mirror[data-shape='wide'] {
+  width: min(600px, 92vw);
+  border-width: 6px;
+}
+
+.notice {
+  margin: 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--bird);
+  background: #1a1330;
+  color: var(--fg);
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.mirror-toggle {
+  color: var(--muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+footer {
+  position: fixed;
+  bottom: 10px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: #5e5680;
+  font-size: 0.75rem;
+}
+
+footer a {
+  color: inherit;
+}
+
+/* Modo espejo (Safari, celulares): no hay pestaña que mirar. */
+body[data-target='mirror'] .look-up,
+body[data-target='mirror'] .big {
+  display: none;
+}
+
+.keys-touch {
+  display: none;
+  margin: 0;
+  color: var(--muted);
+}
+
+body[data-mobile] .keys,
+body[data-mobile] .game-keys,
+body[data-mobile] #exit kbd {
+  display: none;
+}
+
+body[data-mobile] .keys-touch {
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .look-up,
+  .arrow {
+    animation: none;
+  }
+}

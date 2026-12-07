@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Banco de favicon</title>
+    <style>
+      body { background: #120c22; color: #f5f1e6; font: 15px/1.6 ui-monospace, Consolas, monospace; max-width: 640px; margin: 64px auto; padding: 0 16px; }
+      h1 { color: #ffd83a; font-size: 1.4rem; }
+      fieldset { border: 1px solid #2c2347; border-radius: 8px; margin: 0 0 16px; }
+      label { display: block; cursor: pointer; }
+      button { font: inherit; padding: 8px 16px; border-radius: 8px; border: 2px solid #ffd83a; background: #1a1330; color: #f5f1e6; cursor: pointer; }
+      #stats { color: #9b93b8; min-height: 3em; white-space: pre-line; }
+      .up { position: fixed; top: 10px; left: 28px; color: #ffd83a; font-weight: 700; }
+    </style>
+  </head>
+  <body>
+    <div class="up">↑ mirá la pestaña</div>
+    <h1>Banco de favicon</h1>
+    <p>Una barra amarilla recorre el favicon de a 1 píxel por cuadro. Si la barra avanza pareja, la pestaña está mostrando todos los cuadros. Si salta, el navegador se los está comiendo.</p>
+    <fieldset>
+      <legend>Cómo se actualiza</legend>
+      <label><input type="radio" name="mode" value="href" /> Solo cambiar el href (lo normal)</label>
+      <label><input type="radio" name="mode" value="kick" checked /> href + alternar un carácter invisible en el título</label>
+    </fieldset>
+    <fieldset>
+      <legend>Cuadros por segundo pedidos</legend>
+      <select id="fps">
+        <option>5</option><option>10</option><option>15</option><option>20</option>
+        <option selected>30</option><option>45</option><option>60</option>
+      </select>
+    </fieldset>
+    <button id="toggle" type="button">Empezar</button>
+    <p id="stats"></p>
+    <script type="module" src="./bench.ts"></script>
+  </body>
+</html>
