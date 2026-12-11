@@ -1,5 +1,7 @@
 # Tab Arcade
 
+**Jugalo acá:** https://ivangk17.github.io/tab-arcade/
+
 Juegos que se juegan en la pestaña del navegador. La página casi no muestra nada: todo pasa arriba, en el favicon y en el título.
 
 - **Flappy en el favicon:** 16×16 a ~30 fps reales en Chrome.
