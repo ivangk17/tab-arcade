@@ -26,7 +26,8 @@ const SWIPE_MIN = 28;
 export interface InputOptions {
   /** ¿Hay un juego activo? Si no, las teclas siguen su curso normal (botones, scroll). */
   isActive(): boolean;
-  onAction(action: Action, source: InputSource): void;
+  /** Si devuelve 'resumed', la acción solo sacó al juego de la pausa: el resto de ese toque no cuenta. */
+  onAction(action: Action, source: InputSource): 'resumed' | undefined | void;
   /** Se soltó una tecla (solo teclado). */
   onRelease?(action: Action): void;
 }
@@ -39,12 +40,14 @@ export interface InputOptions {
  * Cada juego elige cuál escuchar.
  */
 export function bindInput(opts: InputOptions): () => void {
-  let start: { x: number; y: number; id: number } | null = null;
+  let start: { x: number; y: number; id: number; resumed: boolean } | null = null;
 
   const onKey = (e: KeyboardEvent) => {
     if (!opts.isActive() || e.ctrlKey || e.metaKey || e.altKey) return;
     const action = KEYS[e.code];
     if (!action) return;
+    // Con el foco en un botón o link (si llegaste con Tab a "Copiar", por ejemplo), el espacio es de ese botón. Esc sale igual.
+    if (action !== 'exit' && (e.target as Element | null)?.closest?.('button, a, summary')) return;
     if (SWALLOW.has(e.code) || action === 'exit') e.preventDefault();
     if (e.repeat) return;
     opts.onAction(action, 'key');
@@ -55,19 +58,21 @@ export function bindInput(opts: InputOptions): () => void {
     if (action && opts.isActive()) opts.onRelease?.(action);
   };
 
-  const ignored = (e: PointerEvent) => !!(e.target as Element | null)?.closest('button, a, input, select, label, [data-no-tap]');
+  const ignored = (e: PointerEvent) =>
+    !!(e.target as Element | null)?.closest('button, a, input, select, label, summary, [data-no-tap]');
 
   const onDown = (e: PointerEvent) => {
     if (!opts.isActive() || e.button !== 0 || ignored(e)) return;
     e.preventDefault();
-    start = { x: e.clientX, y: e.clientY, id: e.pointerId };
-    opts.onAction('primary', 'tap');
+    const resumed = opts.onAction('primary', 'tap') === 'resumed';
+    start = { x: e.clientX, y: e.clientY, id: e.pointerId, resumed };
   };
 
   const onUp = (e: PointerEvent) => {
     const s = start;
     start = null;
-    if (!s || s.id !== e.pointerId || !opts.isActive()) return;
+    // Si al apoyar el dedo se salió de la pausa, soltarlo no es jugada (el Tetris rotaría).
+    if (!s || s.id !== e.pointerId || s.resumed || !opts.isActive()) return;
     const dx = e.clientX - s.x;
     const dy = e.clientY - s.y;
     // Soltó sin arrastrar: un toque "completo" (el Tetris rota acá, para no rotar en cada deslizamiento).

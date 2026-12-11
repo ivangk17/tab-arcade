@@ -1,7 +1,7 @@
 import type { Action, InputSource } from '../../engine/input.ts';
 import type { PixelBuffer } from '../../engine/pixels.ts';
 import type { ScoreBook } from '../../engine/storage.ts';
-import type { FrameInfo, MirrorView, TabGame } from '../types.ts';
+import type { FrameInfo, GameResult, MirrorView, TabGame } from '../types.ts';
 import { drawTetrisIcon, drawTetrisMirror, tetrisMirrorSize, wellText } from './render.ts';
 import { TetrisGame, type TetrisConfig } from './tetris.ts';
 
@@ -87,6 +87,10 @@ export class TetrisTab implements TabGame {
 
   onResume(): void {
     this.game.holdOn();
+  }
+
+  result(): GameResult | null {
+    return this.game.phase === 'over' ? { score: this.game.score, newRecord: this.newRecord } : null;
   }
 
   drawIcon(buf: PixelBuffer, info: FrameInfo): void {

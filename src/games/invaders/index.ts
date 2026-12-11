@@ -1,7 +1,8 @@
 import type { Action, InputSource } from '../../engine/input.ts';
 import type { PixelBuffer } from '../../engine/pixels.ts';
 import type { ScoreBook } from '../../engine/storage.ts';
-import type { FrameInfo, TabGame } from '../types.ts';
+import { pausedTitle } from '../common/text.ts';
+import type { FrameInfo, GameResult, TabGame } from '../types.ts';
 import { InvadersGame, type InvadersConfig } from './invaders.ts';
 import { drawInvaders } from './render.ts';
 
@@ -60,13 +61,17 @@ export class InvadersTab implements TabGame {
     this.game.releaseAll();
   }
 
+  result(): GameResult | null {
+    return this.game.phase === 'over' ? { score: this.game.score, newRecord: this.newRecord } : null;
+  }
+
   drawIcon(buf: PixelBuffer, info: FrameInfo): void {
     drawInvaders(buf, this.game, { paused: info.paused, newRecord: this.newRecord });
   }
 
   title(info: FrameInfo): string {
     const g = this.game;
-    if (info.paused) return '⏸ Pausa — espacio para seguir';
+    if (info.paused) return pausedTitle(info);
     switch (g.phase) {
       case 'ready':
         return '👾 ← → mover · espacio disparar';

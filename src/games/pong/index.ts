@@ -1,7 +1,7 @@
 import type { Action, InputSource } from '../../engine/input.ts';
 import type { PixelBuffer } from '../../engine/pixels.ts';
 import type { ScoreBook } from '../../engine/storage.ts';
-import type { FrameInfo, MirrorView, TabGame } from '../types.ts';
+import type { FrameInfo, GameResult, MirrorView, TabGame } from '../types.ts';
 import { courtText, drawPongIcon, drawPongMirror, pongMirrorSize } from './render.ts';
 import { PongGame, type PongConfig } from './pong.ts';
 
@@ -66,6 +66,10 @@ export class PongTab implements TabGame {
 
   onResume(): void {
     this.game.holdOn();
+  }
+
+  result(): GameResult | null {
+    return this.game.phase === 'over' ? { score: this.game.score, newRecord: this.newRecord } : null;
   }
 
   drawIcon(buf: PixelBuffer, info: FrameInfo): void {

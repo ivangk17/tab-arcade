@@ -1,7 +1,8 @@
 import type { Action, InputSource } from '../../engine/input.ts';
 import type { PixelBuffer } from '../../engine/pixels.ts';
 import type { ScoreBook } from '../../engine/storage.ts';
-import type { FrameInfo, TabGame } from '../types.ts';
+import { pausedTitle } from '../common/text.ts';
+import type { FrameInfo, GameResult, TabGame } from '../types.ts';
 import { FlappyGame, type FlappyConfig } from './flappy.ts';
 import { drawFlappy } from './render.ts';
 
@@ -48,6 +49,10 @@ export class FlappyTab implements TabGame {
     this.game.flap();
   }
 
+  result(): GameResult | null {
+    return this.game.phase === 'over' ? { score: this.game.score, newRecord: this.newRecord } : null;
+  }
+
   drawIcon(buf: PixelBuffer, info: FrameInfo): void {
     drawFlappy(buf, this.game, { paused: info.paused, newRecord: this.newRecord });
   }
@@ -55,7 +60,7 @@ export class FlappyTab implements TabGame {
   title(info: FrameInfo): string {
     const g = this.game;
     const best = this.book.best(this.id);
-    if (info.paused) return '⏸ Pausa — espacio para seguir';
+    if (info.paused) return pausedTitle(info);
     switch (g.phase) {
       case 'ready':
         return best > 0 ? `▶ Espacio para volar · récord ${best}` : '▶ Espacio para volar';

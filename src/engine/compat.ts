@@ -72,9 +72,9 @@ export function detectCompat(nav: NavigatorLike, search = ''): Compat {
 /** Dónde se juega un juego en este navegador, y por qué si no es en la pestaña. */
 export function placementFor(c: Compat, needs: GameNeeds): Placement {
   if (c.forced) return { target: c.forced, reason: c.forced === 'mirror' ? 'Modo espejo forzado por URL.' : null };
-  if (!c.tabsVisible) return { target: 'mirror', reason: 'En el celu no se ven las pestañas, así que el juego se ve acá abajo.' };
+  if (!c.tabsVisible) return { target: 'mirror', reason: 'En el celu no se ven las pestañas, así que el juego se ve acá en la página.' };
   if (needs.icon && !c.liveIcon) {
-    return { target: 'mirror', reason: 'Safari no actualiza el favicon mientras la página está abierta, así que este juego se ve acá abajo.' };
+    return { target: 'mirror', reason: 'Safari no actualiza el favicon mientras la página está abierta, así que este juego se ve acá en la página.' };
   }
   return { target: 'tab', reason: null };
 }

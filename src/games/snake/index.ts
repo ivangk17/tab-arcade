@@ -1,14 +1,14 @@
 import type { Action, InputSource } from '../../engine/input.ts';
 import type { PixelBuffer } from '../../engine/pixels.ts';
 import type { ScoreBook } from '../../engine/storage.ts';
-import type { FrameInfo, MirrorView, TabGame } from '../types.ts';
+import type { FrameInfo, GameResult, MirrorView, TabGame } from '../types.ts';
 import { boardText, drawSnakeIcon, drawSnakeMirror, mirrorSize } from './render.ts';
 import { SnakeGame, type SnakeConfig } from './snake.ts';
 
 /**
- * Anchos de tablero en caracteres Braille (cada uno son 2 columnas).
- * En una pestaña de ancho máximo de Chrome entran ~16 caracteres con la fuente de Linux;
- * con más pestañas abiertas entran menos. "normal" son 12 + los 2 bordes.
+ * Anchos de tablero en caracteres Braille (cada uno son 2 columnas) que ofrecía el menú viejo.
+ * Hoy el ancho se ajusta jugando (BOARD en main.ts); esto queda para el ancho por defecto
+ * y para traducir lo que tenía guardado quien eligió chico / normal / grande.
  */
 export const SNAKE_SIZES = { chico: 8, normal: 12, grande: 16 } as const;
 export type SnakeSize = keyof typeof SNAKE_SIZES;
@@ -76,6 +76,10 @@ export class SnakeTab implements TabGame {
 
   onResume(): void {
     this.game.holdOn();
+  }
+
+  result(): GameResult | null {
+    return this.game.phase === 'over' ? { score: this.game.score, newRecord: this.newRecord } : null;
   }
 
   drawIcon(buf: PixelBuffer, info: FrameInfo): void {

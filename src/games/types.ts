@@ -5,6 +5,18 @@ import type { PixelBuffer } from '../engine/pixels.ts';
 export interface FrameInfo {
   /** El host está en pausa (se perdió el foco o se apretó P). */
   paused: boolean;
+  /**
+   * La página tiene el foco del teclado. Sin foco (por ejemplo, después de un clic en la
+   * barra de direcciones) las teclas no llegan: para seguir hay que hacer clic en la página.
+   */
+  focused: boolean;
+}
+
+/** Cómo terminó una partida. */
+export interface GameResult {
+  score: number;
+  /** El puntaje es récord personal nuevo. */
+  newRecord: boolean;
 }
 
 /** Pantalla ampliada en la página, para navegadores donde no se ve la pestaña. */
@@ -35,6 +47,8 @@ export interface TabGame {
   /** Dibuja el favicon (16×16). Un juego que vive solo en el título no lo necesita. */
   drawIcon?(buf: PixelBuffer, info: FrameInfo): void;
   title(info: FrameInfo): string;
+  /** El resultado, una vez que terminó la partida (en la pantalla de game over); si no, null. */
+  result?(): GameResult | null;
   /** Vista para el modo espejo. Si falta, se usa el favicon ampliado. */
   readonly mirror?: MirrorView;
 }
